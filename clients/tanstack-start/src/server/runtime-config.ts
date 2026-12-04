@@ -55,7 +55,7 @@ const DEV_ENVIRONMENT_DEFAULTS: EnvironmentDefaults = {
 	salesBaseUrl: "https://api.dev.entur.io/sales/v1",
 	journeyPlannerUrl: "https://api.dev.entur.io/journey-planner/v3/graphql",
 	vehiclePositionsUrl: "https://api.dev.entur.io/realtime/v2/vehicles/graphql",
-	geocoderUrl: "https://api.dev.entur.io/geocoder/v1",
+	geocoderUrl: "https://api.dev.entur.io/geocoder/v3",
 	oauthTokenUrl: "https://partner.dev.entur.org/oauth/token",
 	auth0Audience: "https://api.dev.entur.io",
 };
@@ -65,7 +65,7 @@ const STAGING_ENVIRONMENT_DEFAULTS: EnvironmentDefaults = {
 	journeyPlannerUrl: "https://api.staging.entur.io/journey-planner/v3/graphql",
 	vehiclePositionsUrl:
 		"https://api.staging.entur.io/realtime/v2/vehicles/graphql",
-	geocoderUrl: "https://api.staging.entur.io/geocoder/v1",
+	geocoderUrl: "https://api.staging.entur.io/geocoder/v3",
 	oauthTokenUrl: "https://partner.staging.entur.org/oauth/token",
 	auth0Audience: "https://api.staging.entur.io",
 };
