@@ -16,14 +16,12 @@ import type { GeocoderFeature } from "../../types/geocoder";
 import Combobox, { type ComboboxOption } from "../ui/Combobox";
 
 function getStopIcon(feature: GeocoderFeature): React.ComponentType {
-	const modeKeys = (feature.properties.mode ?? []).flatMap((m) =>
-		Object.keys(m),
-	);
-	if (modeKeys.includes("rail")) return TrainIcon;
-	if (modeKeys.includes("metro") || modeKeys.includes("tram")) return TramIcon;
-	if (modeKeys.includes("ferry")) return FerryIcon;
-	if (modeKeys.includes("air")) return PlaneIcon;
-	if (modeKeys.includes("bus")) return BusIcon;
+	const modes = (feature.properties.transportModes ?? []).map((m) => m.mode);
+	if (modes.includes("rail")) return TrainIcon;
+	if (modes.includes("metro") || modes.includes("tram")) return TramIcon;
+	if (modes.includes("ferry")) return FerryIcon;
+	if (modes.includes("air")) return PlaneIcon;
+	if (modes.includes("bus")) return BusIcon;
 	return MapPinIcon;
 }
 
@@ -35,7 +33,7 @@ async function fetchPlaceItems(
 
 	const [stopsResult, zonesResult] = await Promise.allSettled([
 		autocompletePlaces({
-			data: { text: input, size: 7, lang: "no", layers: "venue" },
+			data: { q: input, limit: 7, lang: "no", layers: "stopPlace" },
 			signal,
 		}),
 		getFareZoneSuggestions({
@@ -50,11 +48,11 @@ async function fetchPlaceItems(
 			? stopsResult.value.features.map((feature) => ({
 					value: {
 						placeId: feature.properties.id,
-						name: feature.properties.label,
+						name: feature.properties.names.display,
 						type: "stop" as const,
 						coordinates: feature.geometry.coordinates as [number, number],
 					},
-					label: feature.properties.label,
+					label: feature.properties.names.display,
 					icon: getStopIcon(feature),
 				}))
 			: [];

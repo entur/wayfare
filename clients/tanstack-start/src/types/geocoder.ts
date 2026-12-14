@@ -15,23 +15,8 @@ export interface GeocoderGeometry {
 
 export interface GeocoderFeatureProperties {
 	id: string;
-	gid: string;
-	layer: "venue" | "address" | "locality" | "borough" | "county" | "region";
-	source: string;
-	source_id: string;
-	name: string;
-	label: string;
-	popular_name?: string;
-	street?: string;
-	accuracy?: string;
-	country_a?: string;
-	county?: string;
-	county_gid?: string;
-	locality?: string;
-	locality_gid?: string;
-	category?: string[];
-	mode?: Partial<Record<TransportMode, string | null>>[];
-	tariff_zones?: string[];
+	names: { default: string; display: string };
+	transportModes?: { mode: TransportMode; subMode?: string }[];
 }
 
 export interface GeocoderFeature {

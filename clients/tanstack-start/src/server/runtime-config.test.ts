@@ -61,7 +61,7 @@ describe("getRuntimeConfig — mode defaults", () => {
 		expect(config.journeyPlannerUrl).toBe(
 			"https://api.dev.entur.io/journey-planner/v3/graphql",
 		);
-		expect(config.geocoderUrl).toBe("https://api.dev.entur.io/geocoder/v1");
+		expect(config.geocoderUrl).toBe("https://api.dev.entur.io/geocoder/v3");
 	});
 
 	it("uses staging OAuth defaults in staging mode", () => {
@@ -78,7 +78,7 @@ describe("getRuntimeConfig — mode defaults", () => {
 		expect(config.journeyPlannerUrl).toBe(
 			"https://api.staging.entur.io/journey-planner/v3/graphql",
 		);
-		expect(config.geocoderUrl).toBe("https://api.staging.entur.io/geocoder/v1");
+		expect(config.geocoderUrl).toBe("https://api.staging.entur.io/geocoder/v3");
 	});
 
 	it("uses staging OAuth defaults in local-staging while keeping OMSA local", () => {
@@ -95,7 +95,7 @@ describe("getRuntimeConfig — mode defaults", () => {
 		expect(config.journeyPlannerUrl).toBe(
 			"https://api.staging.entur.io/journey-planner/v3/graphql",
 		);
-		expect(config.geocoderUrl).toBe("https://api.staging.entur.io/geocoder/v1");
+		expect(config.geocoderUrl).toBe("https://api.staging.entur.io/geocoder/v3");
 	});
 
 	it("uses dev Journey Planner and geocoder in local-dev", () => {
@@ -107,7 +107,7 @@ describe("getRuntimeConfig — mode defaults", () => {
 		expect(config.journeyPlannerUrl).toBe(
 			"https://api.dev.entur.io/journey-planner/v3/graphql",
 		);
-		expect(config.geocoderUrl).toBe("https://api.dev.entur.io/geocoder/v1");
+		expect(config.geocoderUrl).toBe("https://api.dev.entur.io/geocoder/v3");
 	});
 });
 
@@ -286,10 +286,10 @@ describe("getRuntimeConfig — env field hierarchy", () => {
 
 	it("honors unprefixed GEOCODER_URL override", () => {
 		process.env.OMSA_ENV_MODE = "dev";
-		process.env.GEOCODER_URL = "https://custom.example.com/geocoder/v1/";
+		process.env.GEOCODER_URL = "https://custom.example.com/geocoder/v3/";
 
 		const config = getRuntimeConfig();
 
-		expect(config.geocoderUrl).toBe("https://custom.example.com/geocoder/v1");
+		expect(config.geocoderUrl).toBe("https://custom.example.com/geocoder/v3");
 	});
 });

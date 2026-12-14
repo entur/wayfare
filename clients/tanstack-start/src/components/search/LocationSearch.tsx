@@ -12,14 +12,12 @@ import type { GeocoderFeature } from "../../types/geocoder";
 import Combobox, { type ComboboxOption } from "../ui/Combobox";
 
 function getModeIcon(feature: GeocoderFeature): React.ComponentType {
-	const modeKeys = (feature.properties.mode ?? []).flatMap((m) =>
-		Object.keys(m),
-	);
-	if (modeKeys.includes("rail")) return TrainIcon;
-	if (modeKeys.includes("metro") || modeKeys.includes("tram")) return TramIcon;
-	if (modeKeys.includes("ferry")) return FerryIcon;
-	if (modeKeys.includes("air")) return PlaneIcon;
-	if (modeKeys.includes("bus")) return BusIcon;
+	const modes = (feature.properties.transportModes ?? []).map((m) => m.mode);
+	if (modes.includes("rail")) return TrainIcon;
+	if (modes.includes("metro") || modes.includes("tram")) return TramIcon;
+	if (modes.includes("ferry")) return FerryIcon;
+	if (modes.includes("air")) return PlaneIcon;
+	if (modes.includes("bus")) return BusIcon;
 	return MapPinIcon;
 }
 
@@ -30,15 +28,15 @@ async function fetchLocationItems(
 	if (input.trim().length < 2) return [];
 	try {
 		const data = await autocompletePlaces({
-			data: { text: input, size: 10, lang: "no", layers: "venue" },
+			data: { q: input, limit: 10, lang: "no", layers: "stopPlace" },
 			signal,
 		});
 		return data.features.map((feature) => ({
 			value: {
 				placeId: feature.properties.id,
-				name: feature.properties.label,
+				name: feature.properties.names.display,
 			} as PlaceReference,
-			label: feature.properties.label,
+			label: feature.properties.names.display,
 			icon: getModeIcon(feature),
 		}));
 	} catch {
