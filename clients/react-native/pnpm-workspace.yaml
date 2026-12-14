@@ -2,6 +2,8 @@ packages:
   - .
 
 allowBuilds:
+  # Jest's watcher ships platform binaries.
+  "@parcel/watcher": false
   # Native resolver used by eslint-import-resolver-typescript.
   unrs-resolver: true
 
@@ -12,10 +14,15 @@ overrides:
   "decode-uri-component@<0.5.1": 0.5.1
   "glob@>=13 <14.0.6": 14.0.6
   "cross-spawn@>=7 <7.1.1": 7.1.2
+  # SVG tooling still requests css-what 6.
+  "css-what@>=6 <8.1.0": 8.1.0
   # Fingerprint still requests minimatch 10, but the affected ranges are fixed in 11.
   "@expo/fingerprint>minimatch@10": 11.0.10
   "minimatch@>=11.0.6 <11.0.10": 11.0.10
   "node-forge@>=1 <1.4.4": 1.4.4
   "terser@>=5 <5.51.3": 5.51.3
+  # Older test-exclude releases still use glob's callback API.
+  "babel-plugin-istanbul>test-exclude@<8": 8.0.0
+  "test-exclude>minimatch@10": 11.0.10
   "ws@>=7 <7.5.14": 7.5.14
   "ws@>=8 <8.23.0": 8.23.0
