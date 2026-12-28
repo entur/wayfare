@@ -19,21 +19,21 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fastify/swagger": "^9.9.6",
+    "@fastify/swagger": "^9.10.0",
     "@fastify/type-provider-typebox": "^6.3.1",
     "@sinclair/typebox": "^0.34.52",
-    "fastify": "^5.12.9",
+    "fastify": "^5.12.10",
     "openapi-fetch": "^0.17.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "openapi-typescript": "^7.13.0",
-    "prettier": "^3.10.2",
-    "tsx": "^4.23.15",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@11.13.1",
